@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 订单核对看板</title>
+<style>
+:root{--bg:#080D18;--ink:#E9EFF9;--muted:#8497AE;--dim:#6C7F98;--line:rgba(255,255,255,.11);
+--cyan:#4FA8FF;--teal:#2FD8AF;--amber:#FFB05C;--rose:#FF6F86}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;color:var(--ink);min-height:100vh;padding:20px 22px 40px;-webkit-font-smoothing:antialiased;
+background:radial-gradient(1200px 620px at 8% -10%,rgba(79,168,255,.20),rgba(79,168,255,0) 62%),radial-gradient(940px 520px at 98% 0%,rgba(156,140,255,.17),rgba(156,140,255,0) 62%),radial-gradient(860px 520px at 48% 112%,rgba(47,216,175,.10),rgba(47,216,175,0) 66%),var(--bg)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(255,255,255,.026) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.026) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 0%,#000,transparent 76%);mask-image:radial-gradient(circle at 50% 0%,#000,transparent 76%)}
+.app{max-width:1560px;margin:0 auto;position:relative;z-index:1}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:28px 30px 22px;background:linear-gradient(135deg,#1B2B49 0%,#101A2C 46%,#1F1A40 100%);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 24px 60px rgba(0,0,0,.45)}
+.hero::before{content:"";position:absolute;right:-120px;top:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(79,168,255,.30),rgba(79,168,255,0) 66%)}
+.hero::after{content:"";position:absolute;left:-90px;bottom:-190px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(156,140,255,.26),rgba(156,140,255,0) 66%)}
+.heroTop{position:relative;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:28px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:1.4px;color:rgba(233,239,249,.74);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:5px 14px;margin-bottom:16px}
+.brand i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(47,216,175,.18),0 0 12px rgba(47,216,175,.9)}
+h1{font-size:36px;font-weight:800;letter-spacing:.5px;line-height:1.12;background:linear-gradient(96deg,#fff 8%,#BFE3FF 48%,#A99BFF 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em{display:block;margin-top:9px;font-size:11.5px;font-weight:600;font-style:normal;letter-spacing:5px;color:rgba(233,239,249,.4);-webkit-text-fill-color:rgba(233,239,249,.4)}
+.hero p{margin-top:14px;font-size:12.5px;line-height:1.8;color:rgba(210,224,242,.66);max-width:740px}
+.stats{position:relative;z-index:2;display:flex;gap:11px;flex-wrap:wrap;justify-content:flex-end}
+.st{min-width:104px;padding:12px 16px;border-radius:16px;text-align:center;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16)}
+.st b{display:block;font-size:23px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,#9CC9F5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.st span{display:block;margin-top:4px;font-size:11px;color:rgba(210,224,242,.6)}
+.st.warn{background:rgba(255,111,134,.14);border-color:rgba(255,111,134,.34)}
+.st.warn b{background:linear-gradient(180deg,#FFD9DE,#FF6F86);-webkit-background-clip:text;background-clip:text}
+.hbar{position:relative;z-index:2;margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hbar .lb{font-size:12px;color:rgba(210,224,242,.62)}
+.hbar .lb b{font-size:15px;color:#7FF0D4;margin-left:7px;font-variant-numeric:tabular-nums}
+.track{flex:1;min-width:160px;height:8px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#4FA8FF,#2FD8AF);box-shadow:0 0 18px rgba(47,216,175,.6)}
+.hbar .rt{font-size:11.5px;color:rgba(210,224,242,.5)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.q{position:relative;display:flex;align-items:center;gap:14px;border-radius:20px;padding:16px 18px;cursor:pointer;overflow:hidden;background:linear-gradient(180deg,#1E2C46 0%,#111A2B 100%);border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.3);transition:.2s}
+.q:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2)}
+.q .qi{flex:0 0 auto;width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800}
+.q .qt{font-size:12.5px;color:var(--muted);letter-spacing:.6px}
+.q .qn{margin-top:3px;font-size:25px;font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums;color:#E4F2FF}
+.q .ar{margin-left:auto;color:rgba(255,255,255,.22);font-size:17px}
+.q.b .qi{background:linear-gradient(150deg,rgba(79,168,255,.32),rgba(79,168,255,.10));color:#7CC2FF;box-shadow:inset 0 0 0 1px rgba(79,168,255,.3)}
+.q.r .qi{background:linear-gradient(150deg,rgba(255,111,134,.3),rgba(255,111,134,.09));color:#FF95A6;box-shadow:inset 0 0 0 1px rgba(255,111,134,.32)}
+.q.r .qn{color:#FFC3CD}
+.q.o .qi{background:linear-gradient(150deg,rgba(255,176,92,.3),rgba(255,176,92,.09));color:#FFC784;box-shadow:inset 0 0 0 1px rgba(255,176,92,.32)}
+.q.o .qn{color:#FFDCB0}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:18px}
+.kpi{position:relative;border-radius:20px;padding:15px 15px 13px;cursor:pointer;overflow:hidden;background:linear-gradient(180deg,#1E2C46 0%,#111A2B 100%);border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.3);transition:.2s}
+.kpi:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2)}
+.kpi::before{content:"";position:absolute;left:15px;right:15px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#4FA8FF,#9C8CFF)}
+.kpi.g::before{background:linear-gradient(90deg,#2FD8AF,#4FA8FF)}
+.kpi.o::before{background:linear-gradient(90deg,#FFB05C,#FF8A6B)}
+.kpi.r::before{background:linear-gradient(90deg,#FF6F86,#9C8CFF)}
+.kpi .lab{font-size:11.5px;color:#9AAEC4;letter-spacing:.5px}
+.kpi .num{margin-top:11px;font-size:28px;font-weight:800;letter-spacing:-.6px;color:#E9F3FF;font-variant-numeric:tabular-nums;line-height:1.05}
+.kpi .num.green{color:#6BF0CE}.kpi .num.red{color:#FF90A1}.kpi .num.orange{color:#FFC986}
+.kpi .sub{margin-top:6px;font-size:10.5px;color:var(--dim)}
+.card{border-radius:22px;padding:18px 20px 16px;background:linear-gradient(180deg,#1B2740 0%,#101928 100%);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.3);margin-bottom:16px}
+.card h3{font-size:13.5px;font-weight:700;color:#DCE7F6;display:flex;align-items:center;gap:9px;letter-spacing:.4px}
+.card h3::before{content:"";width:3px;height:13px;border-radius:2px;background:linear-gradient(180deg,#5AB6FF,#9C8CFF);box-shadow:0 0 10px rgba(79,168,255,.7)}
+.card h3 .tag{margin-left:auto;font-size:11px;font-weight:500;color:#8FA6BE;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:3px 10px}
+.hint{font-size:11.5px;color:var(--dim);margin:7px 0 14px;padding-left:12px}
+.rows .r{display:flex;align-items:center;gap:12px;padding:7px 6px;border-radius:10px;cursor:pointer;transition:.15s}
+.rows .r:hover{background:rgba(79,168,255,.1)}
+.rows .code{flex:0 0 62px;text-align:center;font-weight:700;font-size:12px;color:#fff;background:linear-gradient(135deg,rgba(79,168,255,.85),rgba(84,112,255,.75));border-radius:9px;padding:4px 8px}
+.rows .code.short{background:linear-gradient(135deg,rgba(255,111,134,.9),rgba(220,80,110,.8))}
+.rows .code.over{background:linear-gradient(135deg,rgba(255,176,92,.9),rgba(255,122,89,.8))}
+.rows .nm{flex:0 0 92px;font-size:11.5px;color:var(--dim)}
+.bw{flex:1;min-width:60px}
+.bar{height:12px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#2E6BE0,#5FD3FF);box-shadow:0 0 14px rgba(79,168,255,.45)}
+.bar i.short{background:linear-gradient(90deg,#FF8B9E,#FF5069);box-shadow:0 0 14px rgba(255,111,134,.45)}
+.bar i.over{background:linear-gradient(90deg,#FFCE8E,#FFA23E);box-shadow:0 0 14px rgba(255,176,92,.45)}
+.rows .val{flex:0 0 92px;text-align:right;font-size:12px;font-weight:700;color:#BFD9F2;font-variant-numeric:tabular-nums}
+.rows .val.short{color:#FF95A6}.rows .val.over{color:#FFC784}
+.two{display:grid;grid-template-columns:1.32fr 1fr;gap:16px}
+.list .it{display:flex;align-items:center;gap:12px;padding:10px 8px;border-top:1px dashed rgba(255,255,255,.07);border-radius:11px;cursor:pointer;transition:.15s}
+.list .it:first-child{border-top:none}
+.list .it:hover{background:rgba(79,168,255,.09)}
+.list .it .code{flex:0 0 54px;text-align:center;font-weight:700;font-size:12px;color:#fff;background:linear-gradient(135deg,#4FA8FF,#5470FF);border-radius:9px;padding:5px 8px}
+.list .it.over .code{background:linear-gradient(135deg,#FFB05C,#FF7A59)}
+.list .it .nm{flex:1;min-width:0;font-size:13px;color:#C8D6E7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list .it .nm small{color:#7A8DA3;font-size:11px;margin-left:7px}
+.list .it .num{flex:0 0 auto;font-size:12.5px;font-weight:700;color:#FF98A8;font-variant-numeric:tabular-nums}
+.list .it.over .num{color:#FFCD8C}
+.ok{padding:26px;text-align:center;color:#5FE9C6;font-size:13px}
+.modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:26px 22px}
+.modal.on{display:flex}
+.mask{position:absolute;inset:0;background:rgba(3,6,12,.74);backdrop-filter:blur(7px)}
+.panel{position:relative;display:flex;flex-direction:column;width:min(1300px,100%);max-height:88vh;background:linear-gradient(180deg,#0E1727,#080E1A);border:1px solid rgba(255,255,255,.11);border-radius:24px;overflow:hidden;box-shadow:0 40px 110px rgba(0,0,0,.72)}
+.ph{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 26px 12px}
+.ph h2{font-size:19px;font-weight:800;color:#EAF3FF;display:flex;align-items:center;gap:11px}
+.ph h2::before{content:"";width:3px;height:19px;border-radius:2px;background:linear-gradient(180deg,#5AB6FF,#9C8CFF)}
+.psub{margin-top:7px;font-size:12px;color:var(--dim);padding-left:14px}
+.pr{display:flex;align-items:center;gap:10px}
+.back{display:none;width:32px;height:32px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.05);color:#A9C0DA;font-size:19px;cursor:pointer;padding:0 0 3px}
+.back.on{display:block}
+.close{width:34px;height:34px;border:none;border-radius:11px;background:rgba(255,255,255,.06);color:#96A9BF;font-size:19px;cursor:pointer}
+.close:hover{background:rgba(255,111,134,.22);color:#FFB4C0}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:3px;margin:0 26px 12px;align-self:flex-start}
+.tabs button{border:none;background:transparent;border-radius:9px;padding:6px 16px;font-size:12.5px;cursor:pointer;color:#8FA6BE;font-family:inherit;font-weight:500}
+.tabs button.active{background:linear-gradient(180deg,rgba(79,168,255,.28),rgba(79,168,255,.14));color:#EAF3FF;font-weight:700;box-shadow:inset 0 0 0 1px rgba(79,168,255,.32)}
+.sum{display:flex;flex-wrap:wrap;gap:24px;margin:0 26px 14px;padding:11px 16px;font-size:12px;color:#8FA6BE;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);border-radius:12px}
+.sum b{color:#EAF3FF;font-size:14px;margin-left:6px;font-variant-numeric:tabular-nums}
+.pbody{flex:1;min-height:0;overflow:auto;border-top:1px solid rgba(255,255,255,.07)}
+.pbody::-webkit-scrollbar{width:9px}
+.pbody::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:5px}
+.pbody table{width:100%;border-collapse:collapse;font-size:12.5px}
+.pbody thead th{position:sticky;top:0;z-index:2;background:#101B2C;color:#93A9C0;font-weight:600;font-size:12px;padding:11px 16px;text-align:left;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.09)}
+.pbody th.num,.pbody td.num{text-align:right;font-variant-numeric:tabular-nums}
+.pbody th.ctr,.pbody td.ctr{text-align:center}
+.pbody tbody td{padding:9px 16px;border-top:1px solid rgba(255,255,255,.07);white-space:nowrap;color:#CBD9E9}
+.pbody tbody tr:nth-child(even){background:rgba(255,255,255,.035)}
+.pbody tbody tr:hover{background:rgba(79,168,255,.1)}
+.pbody tr.rl{cursor:pointer}
+.pbody tr.rl td{padding-top:7px;padding-bottom:7px}
+.ccode{font-weight:700;color:#8FD0FF;font-variant-numeric:tabular-nums}
+.ccode em{font-style:normal;color:rgba(255,255,255,.28);margin-left:7px}
+.sty small{display:inline-block;margin-left:9px;font-size:11px;color:#7A8DA3}
+.done{color:#7FE6C8;font-weight:600;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.badge::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.badge.done{background:rgba(47,216,175,.15);color:#5FE9C6}
+.badge.short{background:rgba(255,111,134,.17);color:#FF95A6}
+.badge.over{background:rgba(255,176,92,.17);color:#FFC784}
+.gs{color:#FF90A1;font-weight:700}.go{color:#FFC986;font-weight:700}
+.pw{display:flex;align-items:center;gap:10px;width:100%}
+.pb{position:relative;flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;min-width:110px}
+.pb i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:linear-gradient(90deg,#4FA8FF,#2FD8AF);box-shadow:0 0 12px rgba(79,168,255,.45)}
+.pb i.warn{background:linear-gradient(90deg,#FFCE8E,#FFA23E)}
+.pb i.bad{background:linear-gradient(90deg,#FF8B9E,#FF5069)}
+.pct{font-size:11.5px;color:#8FD0FF;font-variant-numeric:tabular-nums;min-width:38px;text-align:right;font-weight:600}
+.pct.warn{color:#FFC986}
+.empty{padding:44px;text-align:center;color:var(--dim);font-size:13px}
+@media(max-width:1200px){.kpis{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.quick{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){body{padding:12px 12px 28px}.hero{padding:22px 18px 18px;border-radius:20px}.heroTop{flex-direction:column;gap:18px}h1{font-size:26px}.stats{justify-content:flex-start;width:100%}.st{flex:1;min-width:0;padding:10px 12px}.st b{font-size:19px}.kpis{grid-template-columns:repeat(2,1fr);gap:10px}.q{padding:13px 14px;gap:11px}.q .qi{width:40px;height:40px}.q .qn{font-size:21px}.kpi .num{font-size:24px}.rows .nm{display:none}.rows .code{flex-basis:54px}.rows .val{flex-basis:78px}.list .it .nm small{display:none}.modal{padding:0}.panel{max-height:100vh;width:100%;border-radius:0}.ph{padding:16px 16px 10px}.ph h2{font-size:16px}.tabs,.sum{margin-left:16px;margin-right:16px}.sum{gap:14px;padding:9px 12px;font-size:11.5px}.pbody table{font-size:12px}.pbody th,.pbody td{padding:7px 10px}.pbody th:last-child,.pbody td:last-child{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="heroTop">
+      <div>
+        <div class="brand"><i></i>沙滩巾发货台账 · 2026</div>
+        <h1>订单核对总览<em>ORDER VERIFICATION · 2026</em></h1>
+        <p>口径＝订单核对页，按「单号＋花型」去重算一单。每单「已发」＝应发−最终差额，含历史发货。点卡片进入明细，可下钻到单号、花型与完成日期。</p>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="hbar">
+      <span class="lb">订单完成率<b id="rate">—</b></span>
+      <div class="track"><i id="fill" style="width:0"></i></div>
+      <span class="rt" id="rt"></span>
+    </div>
+  </header>
+  <section class="quick" id="quick"></section>
+  <section class="kpis" id="kpis"></section>
+  <section class="card">
+    <h3>各单号发货进度 <span class="tag">点一行下钻</span></h3>
+    <div class="hint">蓝＝已发齐，红＝有缺口，橙＝超发</div>
+    <div class="rows" id="codeRows"></div>
+  </section>
+  <section class="two">
+    <div class="card"><h3>缺口待办 <span class="tag" id="tagShort"></span></h3><div class="list" id="listShort"></div></div>
+    <div class="card"><h3>超发记录 <span class="tag" id="tagOver"></span></h3><div class="list" id="listOver"></div></div>
+  </section>
+</div>
+<div class="modal" id="modal">
+  <div class="mask" id="mask"></div>
+  <div class="panel">
+    <div class="ph">
+      <div>
+        <div class="pr"><button class="back" id="back">‹</button><h2 id="mt">全部订单</h2></div>
+        <div class="psub" id="ms"></div>
+      </div>
+      <button class="close" id="close">×</button>
+    </div>
+    <div class="tabs" id="tabs">
+      <button data-s="all" class="active">全部</button>
+      <button data-s="done">已完成</button>
+      <button data-s="short">未完成</button>
+      <button data-s="over">超发</button>
+    </div>
+    <div class="sum" id="sum"></div>
+    <div class="pbody">
+      <table><colgroup id="cols"></colgroup><thead id="head"></thead><tbody id="body"></tbody></table>
+      <div class="empty" id="empty" style="display:none">没有符合条件的订单</div>
+    </div>
+  </div>
+</div>
+<script>
+const RAW=[["294","梦中情人 e",26,26,0,0,"done","12.25"],["294","西班牙地图 74a",26,26,0,0,"done","12.25"],["294","竖条 135a",26,26,0,0,"done","12.25"],["294","西班牙风景 22",26,26,0,0,"done","12.25"],["294","西班牙地图 80a",26,26,0,0,"done","12.25"],["294","西班牙地图 74",26,26,0,0,"done","12.25"],["294","西班牙地图 74c",26,26,0,0,"done","12.25"],["294","西班牙地图 75a",26,26,0,0,"done","12.25"],["294","西班牙地图 73",26,26,0,0,"done","12.25"],["294","西班牙地图 82",26,26,0,0,"done","12.25"],["294","西班牙地图 77",26,26,0,0,"done","12.25"],["294","西班牙地图 74b",26,26,0,0,"done","12.25"],["294","西班牙地图 79",26,26,0,0,"done","12.25"],["294","西班牙风景 20",26,26,0,0,"done","12.25"],["36","5000 卢布 B",25,25,0,0,"done","12.25"],["094-2","黑海 4",26,26,0,0,"done","12.25"],["094-2","黑海 5",25,25,0,0,"done","12.25"],["35","泰国地图 4",15,14,1,0,"short",""],["35","泰国风情 b",15,15,0,0,"done","12.25"],["35","日落椰树 B",15,15,0,0,"done","12.25"],["35","泰国字",15,15,0,0,"done","12.25"],["25","DESENHO 04",40,38,2,0,"short",""],["25","DESENHO 03",40,35,5,0,"short",""],["25","DESENHO 11",40,40,0,0,"done","12.25"],["25","DESENHO 008",45,45,0,0,"done","12.25"],["25","DESENHO 071",45,45,0,0,"done","12.25"],["25","DESENHO 009",45,45,0,0,"done","12.25"],["25","DESENHO 014",60,60,0,0,"done","12.25"],["054","1220 总箱数",1220,1220,0,0,"done","12.26"],["063","8746",90,90,0,0,"done","12.26"],["063","8753",90,90,0,0,"done","12.26"],["33","波兰地图 a",30,30,0,0,"done","12.28"],["33","波兰地图",30,30,0,0,"done","12.27"],["34","2026-4",45,45,0,0,"done","12.27"],["34","2026-3",45,44,1,0,"short",""],["039","P302474",2925,2925,0,0,"done","12.30"],["093","沙滩度假 2",60,61,0,1,"over","12.29"],["093","自在冲浪 2",54,55,0,1,"over","12.29"],["093","自在冲浪 1",54,54,0,0,"done","12.29"],["093","沙滩度假 1",60,61,0,1,"over","12.29"],["039","P302477",2000,2000,0,0,"done","12.30"],["039","P302477-02",40,40,0,0,"done","12.30"],["039","P302469",4200,4200,0,0,"done","12.31"],["039","P302474-02",75,75,0,0,"done","12.31"],["039","P302469-02",60,60,0,0,"done","12.31"],["40","阿根廷国旗 2",25,25,0,0,"done","12.31"],["38","三椰树 i",25,25,0,0,"done","12.31"],["38","瀑布海豚 h",25,25,0,0,"done","12.31"],["38","椰树花 i",25,25,0,0,"done","12.31"]];
+const O=RAW.map(r=>({code:r[0],style:r[1],should:r[2],sent:r[3],diff:r[4],extra:r[5],state:r[6],done:r[7]}));
+const TXT={done:'已完成',short:'未完成',over:'超发'};
+const N=O.length;
+const SHORT=O.filter(o=>o.state==='short'), OVER=O.filter(o=>o.state==='over');
+const GAP=SHORT.reduce((s,o)=>s+o.diff,0), EXTRA=OVER.reduce((s,o)=>s+o.extra,0);
+const TOT_S=O.reduce((s,o)=>s+o.should,0), TOT_D=O.reduce((s,o)=>s+o.sent,0);
+const NC=SHORT.length, NO=OVER.length, ND=O.length-NC-NO;
+const CODES=[...new Set(O.map(o=>o.code))], DAYS=[...new Set(O.map(o=>o.done).filter(Boolean))];
+const f=n=>Number(n).toLocaleString();
+
+document.getElementById('stats').innerHTML='<div class="st"><b>'+N+'</b><span>订单总数</span></div><div class="st"><b>'+f(TOT_S)+'</b><span>应发件数</span></div><div class="st warn"><b>'+GAP+'</b><span>待补件数</span></div>';
+const RATE=Math.round((ND+NO)/N*1000)/10;
+document.getElementById('rate').textContent=RATE+'%';
+document.getElementById('fill').style.width=RATE+'%';
+document.getElementById('rt').textContent=(ND+NO)+' / '+N+' 单已发齐　·　'+NC+' 单待补　·　'+NO+' 单超发';
+
+const QK=[['按单号查看',CODES.length,'b','codes',''],['按日期查看',DAYS.length,'b','dates',''],['未完成',NC,'r','codes','short'],['超发',NO,'o','codes','over']];
+document.getElementById('quick').innerHTML=QK.map(q=>'<div class="q '+q[2]+'" data-k="'+q[0]+'" data-view="'+q[3]+'" data-st="'+q[4]+'"><div class="qi">'+(q[3]==='dates'?'◷':'▤')+'</div><div><div class="qt">'+q[0]+'</div><div class="qn">'+q[1]+'</div></div><div class="ar">›</div></div>').join('');
+
+const KP=[['订单总数',N,'','b','all','codes',CODES.length+' 个单号 · '+N+' 个花型'],['已完成',ND,'green','g','done','styles','占 '+Math.round(ND/N*1000)/10+'%'],['超发',NO,'orange','o','over','styles','共多 '+EXTRA+' 件'],['未完成',NC,'red','r','short','styles','需补发'],['缺口件数',GAP,'red','r','short','strings','还差件'],['总应发件数',TOT_S,'','b','all','strings','已发 '+f(TOT_D)+' 件']];
+document.getElementById('kpis').innerHTML=KP.map(k=>'<div class="kpi '+k[3]+'" data-k="'+k[0]+'" data-st="'+k[4]+'" data-view="'+k[5]+'"><div class="lab">'+k[0]+'</div><div class="num '+k[2]+'">'+f(k[1])+'</div><div class="sub">'+k[6]+'</div></div>').join('');
+
+function byCode(){
+  const m={};
+  O.forEach(o=>{ if(!m[o.code]) m[o.code]={code:o.code,styles:0,should:0,sent:0,gap:0,over:0};
+    const g=m[o.code]; g.styles++; g.should+=o.should; g.sent+=o.sent; if(o.state==='short') g.gap+=o.diff; if(o.state==='over') g.over+=o.extra; });
+  return Object.values(m).sort((a,b)=>b.should-a.should);
+}
+const CODEG=byCode(), MAXS=Math.max(...CODEG.map(g=>g.should));
+document.getElementById('codeRows').innerHTML=CODEG.map(g=>{
+  const st=g.gap?'short':(g.over?'over':'');
+  const wOut=Math.max(3,Math.round(g.should/MAXS*100)), wIn=Math.min(100,Math.round(g.sent/g.should*100));
+  return '<div class="r" data-code="'+g.code+'"><span class="code '+st+'">'+g.code+'</span><span class="nm">'+g.styles+' 个花型</span><div class="bw"><div class="bar" style="width:'+wOut+'%"><i class="'+st+'" style="width:'+wIn+'%"></i></div></div><span class="val '+st+'">'+f(g.sent)+' / '+f(g.should)+'</span></div>';
+}).join('');
+
+document.getElementById('tagShort').textContent=NC+' 单 · 共差 '+GAP+' 件';
+document.getElementById('tagOver').textContent=NO+' 单 · 共多 '+EXTRA+' 件';
+document.getElementById('listShort').innerHTML=SHORT.length?SHORT.sort((a,b)=>b.diff-a.diff).map(o=>'<div class="it" data-code="'+o.code+'"><span class="code">'+o.code+'</span><span class="nm">'+o.style+'<small>应发 '+o.should+' · 已发 '+o.sent+'</small></span><span class="num">差 '+o.diff+' 件</span></div>').join(''):'<div class="ok">✓ 全部订单已发齐</div>';
+document.getElementById('listOver').innerHTML=OVER.length?OVER.sort((a,b)=>b.extra-a.extra).map(o=>'<div class="it over" data-code="'+o.code+'"><span class="code">'+o.code+'</span><span class="nm">'+o.style+'<small>应发 '+o.should+' · 实发 '+o.sent+'</small></span><span class="num">多 '+o.extra+' 件</span></div>').join(''):'<div class="ok">✓ 没有超发订单</div>';
+
+const M={open:false,view:'codes',st:'all',code:'',day:'',back:'codes'};
+const CL={codes:[['单号','132px',''],['花型数','96px','ctr'],['应发','120px','num'],['已发','120px','num'],['差额','100px','num'],['状态','112px','ctr'],['完成度','','']],
+dates:[['完成日期','150px',''],['订单数','100px','ctr'],['应发','130px','num'],['已发','130px','num'],['占已完成比','','']],
+styles:[['花型名','',''],['应发','104px','num'],['已发','104px','num'],['差额','88px','num'],['状态','104px','ctr'],['完成日期','110px','ctr'],['完成度','240px','']]};
+const gf=o=>o.state==='short'?-o.diff:(o.state==='over'?o.extra:0);
+const pool=()=>O.filter(o=>M.st==='all'||o.state===M.st);
+
+function rows(){
+  if(M.view==='dates'){
+    const m={};
+    pool().forEach(o=>{ if(!o.done)return; if(!m[o.done]) m[o.done]={day:o.done,n:0,should:0,sent:0};
+      const g=m[o.done]; g.n++; g.should+=o.should; g.sent+=o.sent; });
+    return Object.values(m).sort((a,b)=>{const x=a.day.split('.'),y=b.day.split('.');return (+x[0]*100+ +x[1])-(+y[0]*100+ +y[1]);});
+  }
+  if(M.view==='styles'){
+    let a=pool().filter(o=>(!M.code||o.code===M.code)&&(!M.day||o.done===M.day));
+    return a.sort((x,y)=>gf(x)-gf(y)||(x.code<y.code?-1:x.code>y.code?1:0)||(x.style<y.style?-1:1));
+  }
+  const m={};
+  pool().forEach(o=>{ if(!m[o.code]) m[o.code]={code:o.code,styles:0,should:0,sent:0,gap:0,over:0};
+    const g=m[o.code]; g.styles++; g.should+=o.should; g.sent+=o.sent; if(o.state==='short') g.gap+=o.diff; if(o.state==='over') g.over+=o.extra; });
+  return Object.values(m).sort((a,b)=>{const ra=a.gap?0:(a.over?1:2),rb=b.gap?0:(b.over?1:2);return ra-rb||b.should-a.should;});
+}
+const bar=(s,sh,st)=>'<div class="pw"><div class="pb"><i class="'+(st==='short'?'bad':st==='over'?'warn':'')+'" style="width:'+Math.min(100,Math.round(s/sh*100))+'%"></i></div><span class="pct'+(st==='over'?' warn':'')+'">'+Math.min(100,Math.round(s/sh*100))+'%</span></div>';
+
+function render(){
+  const isD=M.view==='dates', isS=M.view==='styles';
+  const cl=isD?CL.dates:(isS?CL.styles:CL.codes), a=rows();
+  let should=a.reduce((s,o)=>s+o.should,0), sent=a.reduce((s,o)=>s+o.sent,0);
+  let gap=0,over=0;
+  if(isS){ gap=a.filter(o=>o.state==='short').reduce((s,o)=>s+o.diff,0); over=a.filter(o=>o.state==='over').reduce((s,o)=>s+o.extra,0); }
+  else if(!isD){ gap=a.reduce((s,g)=>s+g.gap,0); over=a.reduce((s,g)=>s+g.over,0); }
+  let t,sub;
+  if(isD){ t='按日期查看'; sub='共 '+a.length+' 个日期　·　'+a.reduce((s,g)=>s+g.n,0)+' 单已完成'; }
+  else if(isS){ t=M.code?('单号 '+M.code):(M.day?M.day+' 完成':(M.st==='all'?'订单明细':TXT[M.st]));
+    sub=((M.code||M.day)&&M.st!=='all'?TXT[M.st]+'　·　':'')+'共 '+a.length+' 个花型'; }
+  else { t=M.st==='all'?'按单号查看':TXT[M.st]; sub='共 '+a.length+' 个单号　·　'+a.reduce((s,g)=>s+g.styles,0)+' 个花型'; }
+  document.getElementById('mt').textContent=t;
+  document.getElementById('ms').textContent=sub;
+  document.getElementById('back').classList.toggle('on',isS);
+  if(isD){
+    document.getElementById('sum').innerHTML='<span>完成订单<b>'+O.filter(o=>o.done).length+'</b></span><span>涉及单号<b>'+CODES.length+'</b></span><span>应发合计<b>'+f(should)+'</b></span><span>已发合计<b>'+f(sent)+'</b></span>';
+  }else{
+    document.getElementById('sum').innerHTML='<span>应发合计<b>'+f(should)+'</b></span><span>已发合计<b>'+f(sent)+'</b></span><span>缺口<b style="color:#FF90A1">'+gap+'</b></span><span>超发<b style="color:#FFC986">'+over+'</b></span>';
+  }
+  document.getElementById('cols').innerHTML=cl.map(c=>'<col'+(c[1]?' style="width:'+c[1]+'"':'')+'>').join('');
+  document.getElementById('head').innerHTML='<tr>'+cl.map(c=>'<th class="'+c[2]+'">'+c[0]+'</th>').join('')+'</tr>';
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.s===M.st));
+  const body=document.getElementById('body'), empty=document.getElementById('empty');
+  if(!a.length){ body.innerHTML=''; empty.style.display='block';
+    empty.textContent=isD?'未完成的订单还没有完成日期':(isS?'这里没有符合条件的订单':'没有符合条件的单号'); return; }
+  empty.style.display='none';
+  if(isD){ const tot=a.reduce((s,g)=>s+g.n,0)||1;
+    body.innerHTML=a.map(g=>{ const w=Math.round(g.n/tot*100);
+      return '<tr class="rl" data-day="'+g.day+'"><td class="ccode">'+g.day+'<em>›</em></td><td class="ctr">'+g.n+' 单</td><td class="num">'+f(g.should)+'</td><td class="num">'+f(g.sent)+'</td><td><div class="pw"><div class="pb"><i style="width:'+w+'%"></i></div><span class="pct">'+w+'%</span></div></td></tr>'; }).join('');
+  }else if(isS){
+    body.innerHTML=a.map(o=>{ const g=gf(o);
+      return '<tr><td class="sty">'+o.style+(M.code?'':'<small>'+o.code+'</small>')+'</td><td class="num">'+o.should+'</td><td class="num">'+o.sent+'</td><td class="num '+(o.state==='short'?'gs':o.state==='over'?'go':'')+'">'+(g===0?'0':(g>0?'+'+g:g))+'</td><td class="ctr"><span class="badge '+o.state+'">'+TXT[o.state]+'</span></td><td class="ctr done">'+(o.done||'—')+'</td><td>'+bar(o.sent,o.should,o.state)+'</td></tr>'; }).join('');
+  }else{
+    body.innerHTML=a.map(g=>{ const st=g.gap?'short':(g.over?'over':'done');
+      const lb=g.gap?'差 '+g.gap:(g.over?'多 '+g.over:'已发齐');
+      const gt=g.gap?'-'+g.gap:(g.over?'+'+g.over:'0');
+      return '<tr class="rl" data-code="'+g.code+'"><td class="ccode">'+g.code+'<em>›</em></td><td class="ctr">'+g.styles+'</td><td class="num">'+f(g.should)+'</td><td class="num">'+f(g.sent)+'</td><td class="num '+(g.gap?'gs':g.over?'go':'')+'">'+gt+'</td><td class="ctr"><span class="badge '+st+'">'+lb+'</span></td><td>'+bar(g.sent,g.should,st)+'</td></tr>'; }).join('');
+  }
+}
+function openM(k,view,st,code,day){
+  M.open=true; M.view=view||'codes'; M.st=st||'all'; M.code=code||''; M.day=day||'';
+  M.back=M.day?'dates':'codes';
+  document.getElementById('modal').classList.add('on');
+  document.body.style.overflow='hidden';
+  document.querySelector('.pbody').scrollTop=0;
+  render();
+}
+function closeM(){ M.open=false; M.code=''; M.day=''; M.view='codes'; M.st='all';
+  document.getElementById('modal').classList.remove('on'); document.body.style.overflow=''; }
+document.getElementById('close').onclick=closeM;
+document.getElementById('mask').onclick=closeM;
+document.getElementById('back').onclick=()=>{ M.view=M.back||'codes'; M.code=''; M.day=''; document.querySelector('.pbody').scrollTop=0; render(); };
+document.getElementById('tabs').onclick=e=>{ const b=e.target.closest('button'); if(!b)return; M.st=b.dataset.s; document.querySelector('.pbody').scrollTop=0; render(); };
+document.getElementById('body').onclick=e=>{ const tr=e.target.closest('tr[data-code],tr[data-day]'); if(!tr)return;
+  if(tr.dataset.day){ M.day=tr.dataset.day; M.code=''; M.back='dates'; } else { M.code=tr.dataset.code; M.day=''; M.back='codes'; }
+  M.view='styles'; document.querySelector('.pbody').scrollTop=0; render(); };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&M.open) closeM(); });
+document.addEventListener('click',e=>{
+  const it=e.target.closest('.it'); if(it){ openM(0,'styles',it.classList.contains('over')?'over':'short',it.dataset.code,''); return; }
+  const r=e.target.closest('.r'); if(r){ openM(0,'styles','all',r.dataset.code,''); return; }
+  const q=e.target.closest('.q'); if(q){ const v=q.dataset.view; openM(0,v,v==='dates'?'all':q.dataset.st,'',''); return; }
+  const k=e.target.closest('.kpi'); if(k){ const v=k.dataset.view; openM(0,(v==='codes'||v==='styles')?v:'styles',k.dataset.st,'',''); return; }
+});
+</script>
+</body>
+</html>
