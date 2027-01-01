@@ -210,7 +210,7 @@ document.getElementById('rt').textContent=(ND+NO)+' / '+N+' 单已发齐　·　
 const QK=[['按单号查看',CODES.length,'b','codes',''],['按日期查看',DAYS.length,'b','dates',''],['未完成',NC,'r','codes','short'],['超发',NO,'o','codes','over']];
 document.getElementById('quick').innerHTML=QK.map(q=>'<div class="q '+q[2]+'" data-k="'+q[0]+'" data-view="'+q[3]+'" data-st="'+q[4]+'"><div class="qi">'+(q[3]==='dates'?'◷':'▤')+'</div><div><div class="qt">'+q[0]+'</div><div class="qn">'+q[1]+'</div></div><div class="ar">›</div></div>').join('');
 
-const KP=[['订单总数',N,'','b','all','codes',CODES.length+' 个单号 · '+N+' 个花型'],['已完成',ND,'green','g','done','styles','占 '+Math.round(ND/N*1000)/10+'%'],['超发',NO,'orange','o','over','styles','共多 '+EXTRA+' 件'],['未完成',NC,'red','r','short','styles','需补发'],['缺口件数',GAP,'red','r','short','strings','还差件'],['总应发件数',TOT_S,'','b','all','strings','已发 '+f(TOT_D)+' 件']];
+const KP=[['订单总数',N,'','b','all','styles',CODES.length+' 个单号 · '+N+' 个花型'],['已完成',ND,'green','g','done','styles','占 '+Math.round(ND/N*1000)/10+'%'],['超发',NO,'orange','o','over','styles','共多 '+EXTRA+' 件'],['未完成',NC,'red','r','short','styles','需补发'],['缺口件数',GAP,'red','r','short','styles','还差件'],['总应发件数',TOT_S,'','b','all','styles','已发 '+f(TOT_D)+' 件']];
 document.getElementById('kpis').innerHTML=KP.map(k=>'<div class="kpi '+k[3]+'" data-k="'+k[0]+'" data-st="'+k[4]+'" data-view="'+k[5]+'"><div class="lab">'+k[0]+'</div><div class="num '+k[2]+'">'+f(k[1])+'</div><div class="sub">'+k[6]+'</div></div>').join('');
 
 function byCode(){
@@ -318,7 +318,7 @@ document.addEventListener('click',e=>{
   const it=e.target.closest('.it'); if(it){ openM(0,'styles',it.classList.contains('over')?'over':'short',it.dataset.code,''); return; }
   const r=e.target.closest('.r'); if(r){ openM(0,'styles','all',r.dataset.code,''); return; }
   const q=e.target.closest('.q'); if(q){ const v=q.dataset.view; openM(0,v,v==='dates'?'all':q.dataset.st,'',''); return; }
-  const k=e.target.closest('.kpi'); if(k){ const v=k.dataset.view; openM(0,(v==='codes'||v==='styles')?v:'styles',k.dataset.st,'',''); return; }
+  const k=e.target.closest('.kpi'); if(k){ openM(0,'styles',k.dataset.st,'',''); return; }
 });
 </script>
 </body>
