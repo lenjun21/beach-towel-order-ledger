@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027/1/2 发货明细 · 沙滩巾发货台账</title>
+<style>
+:root{--bg:#080D18;--ink:#E9EFF9;--muted:#8497AE;--line:rgba(255,255,255,.11);--cyan:#4FA8FF;--teal:#2FD8AF;--amber:#FFB05C;--rose:#FF6F86}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;color:var(--ink);min-height:100vh;padding:20px 22px 44px;-webkit-font-smoothing:antialiased;background:radial-gradient(1200px 620px at 8% -10%,rgba(79,168,255,.20),rgba(79,168,255,0) 62%),radial-gradient(940px 520px at 98% 0%,rgba(156,140,255,.17),rgba(156,140,255,0) 62%),radial-gradient(860px 520px at 48% 112%,rgba(47,216,175,.10),rgba(47,216,175,0) 66%),var(--bg)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(255,255,255,.026) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.026) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 0%,#000,transparent 76%);mask-image:radial-gradient(circle at 50% 0%,#000,transparent 76%)}
+.app{max-width:1280px;margin:0 auto;position:relative;z-index:1}
+.hero{border-radius:24px;padding:26px 28px 20px;background:linear-gradient(135deg,#1B2B49 0%,#101A2C 46%,#1F1A40 100%);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 22px 56px rgba(0,0,0,.45);margin-bottom:16px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:1.3px;color:rgba(233,239,249,.74);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:5px 14px;margin-bottom:14px}
+.brand i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(47,216,175,.18)}
+h1{font-size:32px;font-weight:800;line-height:1.15;background:linear-gradient(96deg,#fff 8%,#BFE3FF 48%,#A99BFF 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em{display:block;margin-top:8px;font-size:11.5px;font-style:normal;letter-spacing:4px;color:rgba(233,239,249,.4);-webkit-text-fill-color:rgba(233,239,249,.4)}
+.meta{margin-top:12px;font-size:12.5px;color:rgba(210,224,242,.66)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.kpi{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:24px;font-weight:800;letter-spacing:.4px}
+.kpi span{display:block;margin-top:4px;font-size:11px;letter-spacing:.6px;color:var(--muted)}
+.card{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:18px;padding:16px 18px 8px;margin-bottom:14px;backdrop-filter:blur(6px)}
+.card header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.card h2{font-size:15px;font-weight:700;letter-spacing:.4px}
+.pill{font-size:11px;color:rgba(233,239,249,.7);background:rgba(79,168,255,.14);border:1px solid rgba(79,168,255,.3);border-radius:999px;padding:4px 11px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-size:11px;letter-spacing:.6px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.055);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.flow{font-weight:600}
+.q{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.ok{color:#FF5C6C;font-weight:800}
+.gap{color:var(--amber);font-weight:700}
+.w1{color:#FF5C6C;font-weight:700}
+.mut{color:#7A8AA0}
+.nt{color:rgba(233,239,249,.82);font-size:11.5px;white-space:pre-wrap;line-height:1.6}
+.det{color:rgba(233,239,249,.6);font-size:11.5px;font-variant-numeric:tabular-nums}
+.foot{margin-top:6px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.8}
+.foot b{color:var(--ink)}
+</style></head>
+<body><div class="app">
+<div class="hero">
+  <span class="brand"><i></i>沙滩巾发货台账 · 2027</span>
+  <h1>2027 年 1 月 2 日 发货明细<em>DAILY SHIPPING DETAIL</em></h1>
+  <div class="meta">车牌：赣 C AB349　·　当日全部单号 5 个、花型 26 个</div>
+  <div class="kpis">
+    <div class="kpi"><b>477</b><span>当日合计件数</span></div>
+    <div class="kpi"><b>5</b><span>单号数</span></div>
+    <div class="kpi"><b>2</b><span>已完成单号（287-1 / 39）</span></div>
+    <div class="kpi"><b>170</b><span>093 单待发缺口</span></div>
+  </div>
+</div>
+<section class="card"><header><h2>单号 库存</h2><span class="pill">225 件 · 16 个花型</span></header><table><thead><tr><th>花型 / 款号</th><th>件数</th><th>校验</th><th>订单总数</th><th>备注</th><th>加件明细</th></tr></thead><tbody><tr><td class="flow">100 正混</td><td class="q">9</td><td><span class="mut">—</span></td><td class="q mut">—</td><td class="nt"><span class="mut">—</span></td><td class="det">9</td></tr><tr><td class="flow">100 次品</td><td class="q">3</td><td><span class="mut">—</span></td><td class="q mut">—</td><td class="nt"><span class="mut">—</span></td><td class="det">3</td></tr><tr><td class="flow">90 正混</td><td class="q">10</td><td><span class="mut">—</span></td><td class="q mut">—</td><td class="nt"><span class="mut">—</span></td><td class="det">10</td></tr><tr><td class="flow">90 次品</td><td class="q">7</td><td><span class="mut">—</span></td><td class="q mut">—</td><td class="nt"><span class="mut">—</span></td><td class="det">7</td></tr><tr><td class="flow">80 次品</td><td class="q">9</td><td><span class="mut">—</span></td><td class="q mut">—</td><td class="nt"><span class="mut">—</span></td><td class="det">6+1+2</td></tr><tr><td class="flow">80 正混</td><td class="q">5</td><td><span class="mut">—</span></td><td class="q mut">—</td><td class="nt"><span class="mut">—</span></td><td class="det">2+3</td></tr><tr><td class="flow">70 正混</td><td class="q">67</td><td><span class="mut">—</span></td><td class="q mut">—</td><td class="nt"><span class="mut">—</span></td><td class="det">9+9+8+18+9+9+5</td></tr><tr><td class="flow">70 次品</td><td class="q">78</td><td><span class="mut">—</span></td><td class="q mut">—</td><td class="nt"><span class="mut">—</span></td><td class="det">9+9+9+9+6+18+9+9</td></tr><tr><td class="flow">75 次品</td><td class="q">5</td><td><span class="mut">—</span></td><td class="q mut">—</td><td class="nt"><span class="mut">—</span></td><td class="det">3+2</td></tr><tr><td class="flow">65 次品</td><td class="q">6</td><td><span class="mut">—</span></td><td class="q mut">—</td><td class="nt"><span class="mut">—</span></td><td class="det">6</td></tr><tr><td class="flow">60 正混</td><td class="q">2</td><td><span class="mut">—</span></td><td class="q mut">—</td><td class="nt"><span class="mut">—</span></td><td class="det">2</td></tr><tr><td class="flow">50 正混</td><td class="q">12</td><td><span class="mut">—</span></td><td class="q mut">—</td><td class="nt"><span class="mut">—</span></td><td class="det">9+3</td></tr><tr><td class="flow">50 次品</td><td class="q">6</td><td><span class="mut">—</span></td><td class="q mut">—</td><td class="nt"><span class="mut">—</span></td><td class="det">6</td></tr><tr><td class="flow">64 次品</td><td class="q">1</td><td><span class="mut">—</span></td><td class="q mut">—</td><td class="nt"><span class="mut">—</span></td><td class="det">1</td></tr><tr><td class="flow">38 次品</td><td class="q">1</td><td><span class="mut">—</span></td><td class="q mut">—</td><td class="nt">380 条</td><td class="det">1</td></tr><tr><td class="flow">0535</td><td class="q">4</td><td><span class="mut">—</span></td><td class="q mut">—</td><td class="nt"><span class="mut">—</span></td><td class="det">4</td></tr></tbody></table></section><section class="card"><header><h2>单号 093</h2><span class="pill">58 件 · 4 个花型</span></header><table><thead><tr><th>花型 / 款号</th><th>件数</th><th>校验</th><th>订单总数</th><th>备注</th><th>加件明细</th></tr></thead><tbody><tr><td class="flow">沙滩度假 1</td><td class="q">11</td><td><span class="gap">✓ 差 49 件</span></td><td class="q mut">60</td><td class="nt">           <span class="w1">　2车间：11件</span>　12.29：多1件</td><td class="det">6+5</td></tr><tr><td class="flow">自在冲浪 1</td><td class="q">13</td><td><span class="gap">✓ 差 41 件</span></td><td class="q mut">54</td><td class="nt"><span class="w1">1车间：4件</span>　2车间：9件</td><td class="det">9+4</td></tr><tr><td class="flow">沙滩度假 2</td><td class="q">25</td><td><span class="gap">✓ 差 35 件</span></td><td class="q mut">60</td><td class="nt"><span class="w1">1车间：18件</span>　2车间：7件　12.29：多1件</td><td class="det">7+15+3</td></tr><tr><td class="flow">自在冲浪 2</td><td class="q">9</td><td><span class="gap">✓ 差 45 件</span></td><td class="q mut">54</td><td class="nt"><span class="w1">1车间：4件</span>　2车间：5件　12.29：多1件</td><td class="det">5+4</td></tr></tbody></table></section><section class="card"><header><h2>单号 287-1</h2><span class="pill">130 件 · 3 个花型</span></header><table><thead><tr><th>花型 / 款号</th><th>件数</th><th>校验</th><th>订单总数</th><th>备注</th><th>加件明细</th></tr></thead><tbody><tr><td class="flow">06743</td><td class="q">20</td><td><span class="ok">✓ OK</span></td><td class="q mut">20</td><td class="nt">12 条</td><td class="det">20</td></tr><tr><td class="flow">06746</td><td class="q">30</td><td><span class="ok">✓ OK</span></td><td class="q mut">30</td><td class="nt">12 条</td><td class="det">30</td></tr><tr><td class="flow">06743</td><td class="q">80</td><td><span class="ok">✓ OK</span></td><td class="q mut">80</td><td class="nt">24 条</td><td class="det">50+30</td></tr></tbody></table></section><section class="card"><header><h2>单号 39</h2><span class="pill">10 件 · 1 个花型</span></header><table><thead><tr><th>花型 / 款号</th><th>件数</th><th>校验</th><th>订单总数</th><th>备注</th><th>加件明细</th></tr></thead><tbody><tr><td class="flow">塞舌尔国旗</td><td class="q">10</td><td><span class="ok">✓ OK</span></td><td class="q mut">10</td><td class="nt"><span class="mut">—</span></td><td class="det">10</td></tr></tbody></table></section><section class="card"><header><h2>单号 卷</h2><span class="pill">54 件 · 2 个花型</span></header><table><thead><tr><th>花型 / 款号</th><th>件数</th><th>校验</th><th>订单总数</th><th>备注</th><th>加件明细</th></tr></thead><tbody><tr><td class="flow">kt-l15a</td><td class="q">34</td><td><span class="mut">—</span></td><td class="q mut">—</td><td class="nt"><span class="mut">—</span></td><td class="det">34</td></tr><tr><td class="flow">KT-L5A</td><td class="q">20</td><td><span class="mut">—</span></td><td class="q mut">—</td><td class="nt"><span class="mut">—</span></td><td class="det">26-6</td></tr></tbody></table></section>
+<div class="foot">
+  <b>备注（样品）：</b>本日无样品记录。<br>
+  口径：件数＝当日实发；校验按订单总数比对，完成显示 <b>✓ OK</b>（红字），未完成显示差 N 件；「卷」「库存」单号不参与校验，只记件数。
+</div>
+</div></body></html>
